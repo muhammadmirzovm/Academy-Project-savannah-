@@ -1,0 +1,18 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}Home Page{% endblock title %}
+
+
+{% block content %}
+<img class="superman" src="{% static 'images/superman.png' %}" alt="">
+<h1>Kurslar</h1>
+<ul>
+    {% for kurs in kurslar %}
+        <li class="border">
+            <h1>{{ kurs.name }}</h1>
+            <p>{{ kurs.description }}</p>
+            <p><span>Price : {{kurs.price}}</span> | <span>{{ kurs.teacher}} </span></p>
+        </li>
+    {% endfor %}
+</ul>
+{% endblock content %}

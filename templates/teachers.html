@@ -1,0 +1,18 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}Teachers List{% endblock title %}
+
+
+{% block content %}
+<h1>O'qituvchilar</h1>
+<ul>
+    {% for oqituvchi in oqituvchilar %}
+     <li>{{ oqituvchi.name }}</li>
+     {% if oqituvchi.avatar %}
+        <img src="{{ oqituvchi.avatar.url }}" alt="">
+        {% else %}
+        <img src="{% static 'images/user.png' %}" alt="">
+     {% endif %}
+    {% endfor %}
+</ul>
+{% endblock content %}
