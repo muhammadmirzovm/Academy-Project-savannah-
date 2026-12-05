@@ -6,13 +6,13 @@
 {% block content %}
 <img class="superman" src="{% static 'images/superman.png' %}" alt="">
 <h1><u>Kurslar</u></h1>
-<ul>
+<div class="row">
     {% for kurs in kurslar %}
-        <li class="border">
+        <div class="border col">
             <h1>{{ kurs.name }}</h1>
             <p>{{ kurs.description }}</p>
             <p><span>Price : {{kurs.price}}</span> | <span>{{ kurs.teacher}} </span></p>
-        </li>
+        </div>
     {% endfor %}
-</ul>
+</div>
 {% endblock content %}
