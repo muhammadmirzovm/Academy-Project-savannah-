@@ -4,15 +4,25 @@
 
 
 {% block content %}
-<h1>O'qituvchilar</h1>
-<ul>
+<div class="container">
+    <h1 class="text-center my-5">O'qituvchilar</h1>
+<div class="row">
     {% for oqituvchi in oqituvchilar %}
-     <li>{{ oqituvchi.name }}</li>
-     {% if oqituvchi.avatar %}
-        <img src="{{ oqituvchi.avatar.url }}" alt="">
+     <div class=" col">
+<section class="card p-3" style="max-width: 320px">
+{% if oqituvchi.avatar %}
+        <img class="w-100" src="{{ oqituvchi.avatar.url }}" alt="">
         {% else %}
-        <img src="{% static 'images/user.png' %}" alt="">
+        <img class="w-100" src="{% static 'images/user.png' %}" alt="">
      {% endif %}
+  <div class="card-body">
+    <h4 class="card-title">{{ oqituvchi.name }}</h4>
+    <p class="card-text">{{ oqituvchi.description }}</p>
+    <a href="#" class="btn-solid theme-primary">Detail Page</a>
+  </div>
+</section>
+        </div>
     {% endfor %}
-</ul>
+</div>
+</div>
 {% endblock content %}

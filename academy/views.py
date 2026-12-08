@@ -8,3 +8,7 @@ def home_view(request):
 def teachers_list(request):
     teachers = Teacher.objects.all()
     return render(request, 'teachers.html', {'oqituvchilar':teachers})
+
+def course_detail(request, pk):
+    course = Course.objects.get(pk=pk)
+    return render(request, 'course_detail.html', {'course':course})

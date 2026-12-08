@@ -4,16 +4,21 @@
 
 
 {% block content %}
-<img class="superman" src="{% static 'images/superman.png' %}" alt="">
-<h1><u>Kurslar</u></h1>
-<p>Lorem ipsum, dolor sit amet consectetur adipisicing elit. Molestias commodi at laudantium nihil dolorum sint id sed voluptas, corrupti magnam eaque nisi voluptatibus optio ex rerum odio quasi vel earum qui. Beatae aut nisi hic deleniti odit explicabo maiores excepturi, enim iste est cumque? Expedita libero officiis doloribus asperiores cumque?</p>
+<div class="container">
+    <h1 class="text-center my-4"><u>Kurslar</u></h1>
 <div class="row">
     {% for kurs in kurslar %}
-        <div class="border col">
-            <h1>{{ kurs.name }}</h1>
-            <p>{{ kurs.description }}</p>
-            <p><span>Price : {{kurs.price}}</span> | <span>{{ kurs.teacher}} </span></p>
+        <div class=" col">
+<section class="card" style="max-width: 320px">
+
+  <div class="card-body">
+    <h4 class="card-title">{{ kurs.name }}</h4>
+    <p class="card-text">{{ kurs.description }}</p>
+    <a href="{% url 'course_detail' kurs.pk %}" class="btn-solid theme-primary">Detail Page</a>
+  </div>
+</section>
         </div>
     {% endfor %}
+</div>
 </div>
 {% endblock content %}
